@@ -1,0 +1,202 @@
+/* =========================================================
+   EventNest MindWaves-Inspired Post-Login Dashboard Styles
+   Preserves light/dark theme tokens (--cc-*) and all logic
+   ========================================================= */
+
+.mw-dash-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.mw-dash-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 26px;
+  border: 1px solid var(--cc-border, rgba(139, 92, 246, 0.18));
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.10), rgba(56, 189, 248, 0.06) 55%, rgba(244, 114, 182, 0.06));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  margin-bottom: 24px;
+  box-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.18);
+}
+
+.mw-dash-hero::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 340px;
+  height: 340px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.28), transparent 68%);
+  pointer-events: none;
+  filter: blur(22px);
+}
+
+.mw-dash-hero h2 {
+  font: 800 clamp(24px, 3vw, 36px)/1.08 'Manrope', sans-serif;
+  margin: 8px 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.mw-dash-hero h2 em {
+  font-style: normal;
+  background: linear-gradient(120deg, #7c3aed, #2563eb, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mw-dash-hero p {
+  margin: 0;
+  max-width: 560px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--cc-muted);
+}
+
+.mw-dash-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+/* Metrics row with glassmorphism & hover lift */
+.mw-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.mw-metric-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 22px;
+  border: 1px solid var(--cc-border, rgba(148, 163, 184, 0.18));
+  background: var(--cc-surface, rgba(255, 255, 255, 0.72));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.mw-metric-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(124, 58, 237, 0.42);
+  box-shadow: 0 22px 44px -22px rgba(124, 58, 237, 0.32);
+}
+
+.mw-metric-card span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cc-muted);
+}
+
+.mw-metric-card b {
+  display: block;
+  font: 800 30px/1.15 'Manrope', sans-serif;
+  margin: 4px 0 2px;
+}
+
+.mw-metric-card small {
+  font-size: 12px;
+  color: var(--cc-muted);
+}
+
+/* QR Check-in Glass Banner */
+.mw-qr-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 24px;
+  border-radius: 22px;
+  border: 1px solid rgba(124, 58, 237, 0.26);
+  background: linear-gradient(120deg, rgba(124, 58, 237, 0.12), rgba(14, 165, 233, 0.08));
+  backdrop-filter: blur(14px);
+  margin-bottom: 28px;
+}
+
+/* Event Grid & 3D Tilt Cards */
+.mw-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.mw-dash-card {
+  border-radius: 24px !important;
+  border: 1px solid var(--cc-border, rgba(148, 163, 184, 0.2)) !important;
+  background: var(--cc-surface, rgba(255, 255, 255, 0.8)) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+  will-change: transform;
+}
+
+.mw-dash-card:hover {
+  border-color: rgba(124, 58, 237, 0.45) !important;
+  box-shadow: 0 24px 48px -20px rgba(124, 58, 237, 0.28) !important;
+}
+
+.mw-dash-reveal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.mw-dash-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Organizer manage rows */
+.mw-manage-row {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.mw-manage-row:hover {
+  transform: translateX(4px);
+  border-color: rgba(124, 58, 237, 0.38);
+}
+
+@media (max-width: 900px) {
+  .mw-metric-grid {
+    grid-template-columns: 1fr;
+  }
+  .mw-dash-hero,
+  .mw-qr-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mw-dash-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .mw-metric-card:hover,
+  .mw-dash-card:hover,
+  .mw-manage-row:hover {
+    transform: none !important;
+  }
+}
